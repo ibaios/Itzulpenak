@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
 
+gamename="TUNIC"
+author="ibaios"
+email="ibaios@disroot.org"
+
+steamfolder="TUNIC"
+subdir="Tunic_Data"
+
 itzultool_version=0.4
 itzultool_filename=itzultool-"$itzultool_version"-linux-x64
-steamfolder=TUNIC
-subdir=Tunic_Data
-repourl=https://ibaios.eus/itzulpenak/tunic
-emipprefix=tunic-eu
 tempfolder=tunic-eu-instalazioa
-gamename="TUNIC"
-email=ibaios@disroot.org
+
+file_count=1
+emip_file_0_es="https://ibaios.eus/itzulpenak/tunic/tunic-eu-es.emip"
+emip_file_0_fr="https://ibaios.eus/itzulpenak/tunic/tunic-eu-fr.emip"
 
 ascii=$(cat <<'END'
-                                                                                
                                                                                 
    OlccOdccccccl0cccllllkdlclcccl0ccccccccc0cccOoccxxccoOcccc:::::::::::cO:;;   
                                                                                 
@@ -25,7 +29,6 @@ ascii=$(cat <<'END'
                          .....                                       ....       
    ;:::::::::::::::::::::::::::::::::::::::::::::::::::::::::;;;;;;;;;;;;;;;,   
        ..               ..       .             ..       .                       
-                                                                                
 END
 )
 
@@ -57,13 +60,11 @@ endascii=$(cat <<'END'
                         MKl.    ..',;:::::;,'..    .oXM                         
                             Xx:.               .:xXM                            
                                MN0koc:;;;:cokK M                                
-                                                                                
+                                                                  
 END
 )
 
 # FUNTZIOAK
-
-# Hemen Steam / GOG / Beste bat galdetzekoa faltako litzateke
 
 choose_overridden_lang() {
     if [[ "$1" == "es" || "$1" == "fr" ]]; then
@@ -73,14 +74,14 @@ choose_overridden_lang() {
             read -p "Zein hizkuntza gainidatzi nahi duzu?
             1: Gaztelania
             2: Frantsesa
-            (idatzi 1 edo 2 eta sakatu SARTU tekla)
+            (idatzi 1 (Gaztelania) edo 2 (Frantsesa) eta sakatu SARTU tekla)
             " esfr
             case $esfr in
                 1 ) locale='es'; break;;
                 2 ) locale='fr'; break;;
                 * ) echo "
                 OKERREKO AUKERA. Idatzi 1 (Gaztelania) edo 2 (Frantsesa) eta sakatu SARTU tekla.
-                ";;		
+                ";;
             esac
         done
     fi
@@ -102,36 +103,14 @@ choose_whether_compress() {
                 2 ) compress=false; break;;
                 * ) echo "
                 OKERREKO AUKERA. Idatzi 1 (BAI) edo 2 (EZ) eta sakatu SARTU tekla.
-                ";;		
-            esac
-        done
-    fi
-}
-
-choose_whether_save_backup() {
-    if [[ "$1" == "true" || "$1" == "false" ]]; then
-        keeporiginal="$1"
-    else
-        # Aukeratu jatorrizko bundlearen backupa gorde edo ez
-        while true; do
-            read -p "Jatorrizko bundlea gorde? Diskoan lekua hartuko du, eta Steam edo GOG moduko denda gehienetan erraza da jokoa berrinstalatzea arazoren bat badago.
-            1: Bai
-            2: Ez
-            (idatzi 1 edo 2 eta sakatu SARTU tekla)
-            " k
-            case $k in
-                1 ) keeporiginal=true; break;;
-                2 ) keeporiginal=false; break;;
-                * ) echo "
-                OKERREKO AUKERA. Idatzi 1 (BAI) edo 2 (EZ) eta sakatu SARTU tekla.
-                ";;		
+                ";;
             esac
         done
     fi
 }
 
 get_steam_path() {
-    echo "STEAM dendako jokoaren instalazioa bilatzen..."	
+    echo "STEAM dendako jokoaren instalazioa bilatzen..."
     steamconfigpath=~/.steam/steam/config/libraryfolders.vdf
     if [[ ! -f "$steamconfigpath" ]]; then
         steamconfigpath=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/config/libraryfolders.vdf
@@ -216,7 +195,7 @@ handle_error() {
         echo "✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗"
         echo ""
         echo "Arazoren bat gertatu da '$gamename' jokoaren euskaratzea instalatzean. Saiatu berriro edo idatzi $email helbidera lagun zaitzadan."
-        
+
         exit 1
     fi
 }
@@ -239,49 +218,70 @@ download_itzultool() {
 
 download_emip() {
     echo ""
-    echo "EMIP itzulpen-fitxategia deskargatzen..."
+    echo "EMIP itzulpen-fitxategiak deskargatzen..."
 
-    # Deskargatu EMIP fitxategia
-    wget "${repourl}/${emipprefix}-${locale}.emip" || ok=0
+    for (( i=0; i<file_count; i++ )); do
+        varname="emip_file_${i}_${locale}"
+        wget "${!varname}" -O emip_"$i".emip || ok=0
 
-    handle_error
+        handle_error
+    done
 
     echo "Deskargatuta."
+}
+
+decompress_assets() {
+    echo ""
+    echo "Baliabideak deskonprimatzen..."
+
+    ./"$itzultool_filename" decompress "$path"/data.unity3d || ok=0
+
+    handle_error
+}
+
+extract_assets() {
+    echo ""
+    echo "Baliabideak ateratzen..."
+
+    ./"$itzultool_filename" extractassets "$path"/data.unity3d.decomp resources.assets || ok=0
+
+    handle_error
 }
 
 apply_emip() {
     echo ""
     echo "Itzulpena aplikatzen. Honek luze jo dezake..."
 
-    # Aplikatu itzulpena
-    ./"$itzultool_filename" decompress "$path"/data.unity3d || ok=0
-    ./"$itzultool_filename" extractassets "$path"/data.unity3d.decomp resources.assets || ok=0
-    ./"$itzultool_filename" applyemip $emipprefix-$locale.emip "$path" || ok=0
+    for (( i=0; i<file_count; i++ )); do
+        ./"$itzultool_filename" applyemip emip_"$i".emip "$path" || ok=0
+
+        handle_error
+    done
+}
+
+replace_assets() {
+    echo ""
+    echo "Baliabideak bundlean ordezkatzen..."
+
+    ./"$itzultool_filename" replaceassets "$path"/data.unity3d.decomp "$path"/resources.assets || ok=0
 
     handle_error
+}
 
-    # Garbitu
-    rm "$path"/resources.assets.bak0000 || ok=0
+compress_assets() {
+    if [[ "$compress" == true ]]; then
+        echo ""
+        echo "Baliabideak konprimatzen. Honek luze jo dezake (5min inguru)..."
 
-    ./"$itzultool_filename" replaceassets  "$path"/data.unity3d.decomp "$path"/resources.assets || ok=0
-
-    # Garbitu eta bundlearen backupa sortu (hala hautatu badu)
-    rm "$path"/resources.assets || ok=0
-
-    if [[ "$keeporiginal" = true ]]; then
-        mv "$path"/data.unity3d "$path"/data.unity3d.bak || ok=0
-    else
-        rm "$path"/data.unity3d || ok=0
-    fi
-
-    # Konprimatu (hala hautatu badu)
-    if [[ "$compress" = true ]]; then
         ./"$itzultool_filename" compress "$path"/data.unity3d.decomp "$path"/data.unity3d || ok=0
+
+        handle_error
+
         rm "$path"/data.unity3d.decomp || ok=0
     else
         mv "$path"/data.unity3d.decomp "$path"/data.unity3d || ok=0
     fi
-
+    
     handle_error
 }
 
@@ -292,7 +292,6 @@ final_message() {
     rm -R $tempfolder/
     echo "Eginda."
 
-    # Instalatuta!
     echo ""
     echo "$endascii"
     echo ""
@@ -300,9 +299,13 @@ final_message() {
     echo "   Orain, '$gamename' euskaraz izango duzu."
 }
 
-# HASIERA
-echo "$ascii"
+# EXEKUZIOA
 
+echo ""
+echo "$ascii"
+echo ""
+echo "Itzultzailea: $author"
+echo ""
 echo "$gamename euskaraz - Instalatzen..."
 
 ok=1
@@ -311,9 +314,7 @@ choose_overridden_lang "${1:-}"
 
 choose_whether_compress "${2:-}"
 
-choose_whether_save_backup "${3:-}"
-
-get_game_path "${4:-}"
+get_game_path "${3:-}"
 
 create_temp_folder
 
@@ -321,7 +322,15 @@ download_itzultool
 
 download_emip
 
+decompress_assets
+
+extract_assets
+
 apply_emip
+
+replace_assets
+
+compress_assets
 
 final_message
 
