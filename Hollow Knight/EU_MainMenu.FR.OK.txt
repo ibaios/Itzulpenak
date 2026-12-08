@@ -54,6 +54,7 @@ EU_MainMenu
     <entry name="KEYBOARD_NONE">Bat ere ez</entry>
     <entry name="KEYBOARD_PRESSKEY">Sakatu Tekla Berria</entry>
     <entry name="KEYBOARD_UNMAPPED">Mapatu gabe</entry>
+    <entry name="LANG_CURRENT">Euskara</entry>
     <entry name="LANG_DE">Deutsch</entry>
     <entry name="LANG_EN">English</entry>
     <entry name="LANG_ES">Español</entry>

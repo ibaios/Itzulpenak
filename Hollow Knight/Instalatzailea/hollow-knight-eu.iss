@@ -1,6 +1,6 @@
 #define MyAppName "Hollow Knight euskaraz"
 #define MyAppFilesystemName "Hollow Knight euskaraz"
-#define MyAppVersion "2.1"
+#define MyAppVersion "2.2"
 #define MyAppPublisher "ibaios.eus"
 #define MyAppURL "https://ibaios.eus/"
 #define MyAppIcon "hollow-knight-eu.ico"
@@ -36,7 +36,7 @@ SetupLogging=yes
 Name: "basque"; MessagesFile: "..\..\..\Basque.isl"
 
 [Files]
-Source: "..\..\..\itzultool\bin\release\net6.0\win-x64\publish\itzultool-0.4-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\..\itzultool\bin\publish\runtime-win\itzultool-runtime-0.5-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "hollow-knight-eu-es.emip"; DestDir: "{app}"; Flags: ignoreversion
 Source: "hollow-knight-eu-fr.emip"; DestDir: "{app}"; Flags: ignoreversion
 
