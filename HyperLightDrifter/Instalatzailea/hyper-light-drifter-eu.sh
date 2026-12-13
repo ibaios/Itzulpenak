@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
 
-steamfolder=HyperLightDrifter
-subdir=
-repourl=https://ibaios.eus/itzulpenak/hyperlightdrifter
-l10nprefix=hyper-light-drifter-eu
-tempfolder=hyper-light-drifter-eu-instalazioa
 gamename="Hyper Light Drifter"
-email=ibaios@disroot.org
+author="ibaios"
+email="ibaios@disroot.org"
+
+steamfolder="HyperLightDrifter"
+steamsubdir=""
+gogfolder="HyperLightDrifter"
+gogsubdir="game/"
+epicfolder="HyperLightDrifter"
+epicsubdir=""
+
+tempfolder=hyper-light-drifter-eu-instalazioa
+
+l10n_file_es="https://ibaios.eus/itzulpenak/hyperlightdrifter/hyper-light-drifter-eu-es.zip"
+l10n_file_fr="https://ibaios.eus/itzulpenak/hyperlightdrifter/hyper-light-drifter-eu-fr.zip"
 
 ascii=$(cat <<'END'
   ██░ ██▓██   ██▓ ██▓███  ▓█████  ██▀███         ██▓     ██▓  ▄████  ██░ ██ ▄▄▄█████▓
@@ -93,8 +101,6 @@ END
 
 # FUNTZIOAK
 
-# Hemen Steam / GOG / Beste bat galdetzekoa faltako litzateke
-
 choose_overridden_lang() {
     if [[ "$1" == "es" || "$1" == "fr" ]]; then
         locale="$1"
@@ -103,21 +109,46 @@ choose_overridden_lang() {
             read -p "Zein hizkuntza gainidatzi nahi duzu?
             1: Gaztelania
             2: Frantsesa
-            (idatzi 1 edo 2 eta sakatu SARTU tekla)
+            (idatzi 1 (Gaztelania) edo 2 (Frantsesa) eta sakatu SARTU tekla)
             " esfr
             case $esfr in
                 1 ) locale='es'; break;;
                 2 ) locale='fr'; break;;
                 * ) echo "
                 OKERREKO AUKERA. Idatzi 1 (Gaztelania) edo 2 (Frantsesa) eta sakatu SARTU tekla.
-                ";;		
+                ";;
+            esac
+        done
+    fi
+}
+
+choose_store() {
+    if [[ "$1" == "steam" || "$1" == "gog" || "$1" == "epic" || "$1" == "beste" ]]; then
+        store="$1"
+    else
+        while true; do
+            read -p "Zein dendatan erosi duzu jokoa?
+            1: Steam
+            2: GOG
+            3: Epic Games
+            4: Beste bat
+            (idatzi 1-4 eta sakatu SARTU tekla)
+            " d
+            case $d in
+                1 ) store=steam; break;;
+                2 ) store=gog; break;;
+                3 ) store=epic; break;;
+                4 ) store=beste; break;;
+                * ) echo "
+                OKERREKO AUKERA. Idatzi 1-4 eta sakatu SARTU tekla.
+                ";;
             esac
         done
     fi
 }
 
 get_steam_path() {
-    echo "STEAM dendako jokoaren instalazioa bilatzen..."	
+    echo "STEAM dendako jokoaren instalazioa bilatzen..."
     steamconfigpath=~/.steam/steam/config/libraryfolders.vdf
     if [[ ! -f "$steamconfigpath" ]]; then
         steamconfigpath=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/config/libraryfolders.vdf
@@ -130,8 +161,8 @@ get_steam_path() {
     if [[ ! -z "$steamconfigpath" ]]; then
         while read -r line; do
             if [[ $line == \"path\"* ]]; then
-                base=$(echo $line | cut -d '"' -f 4)
-                optpath="$base"/steamapps/common/$steamfolder
+                base=$(echo "$line" | cut -d '"' -f 4)
+                optpath="$base/steamapps/common/$steamfolder"
                 if [[ -d "$optpath" ]]; then
                     paths+=("$optpath")
                     #echo "Konfigurazioan $optpath aurkitu da..."
@@ -158,13 +189,49 @@ get_steam_path() {
     fi
 }
 
+get_gog_path() {
+    echo "GOG dendako jokoaren instalazioa bilatzen..."
+    if [[ -z "$gogfolder" ]]; then
+        return
+    fi
+    for optpath in "$HOME/Games/Heroic/$gogfolder" "$HOME/GOG Games/$gogfolder"; do
+        if [[ -d "$optpath" ]]; then
+            path="$optpath"
+            return
+        fi
+    done
+}
+
+get_epic_path() {
+    echo "EPIC GAMES dendako jokoaren instalazioa bilatzen..."
+    if [[ -z "$epicfolder" ]]; then
+        return
+    fi
+    for optpath in "$HOME/Games/Heroic/$epicfolder"; do
+        if [[ -d "$optpath" ]]; then
+            path="$optpath"
+            return
+        fi
+    done
+}
+
 set_path_manually() {
-    read -p "Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen.
-    (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+    message="Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen."
+    case $store in
+        steam) example="/home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder" ;;
+        gog) example="/home/erabiltzailea/Games/Heroic/$gogfolder" ;;
+        epic) example="/home/erabiltzailea/Games/Heroic/$epicfolder" ;;
+        *)
+            message="Idatzi jokoaren datuen karpeta non dagoen."
+            example=/home/erabiltzailea/.../"game/"
+            ;;
+    esac
+    read -p "$message
+    (adb. $example)
     Kokalekua: " path
     while [[ ! -d "$path" ]]; do
         read -p "Sartutako kokalekua ez da existitzen. Saiatu berriz.
-        (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+        (adb. $example)
         Kokalekua: " path
     done
 }
@@ -172,16 +239,29 @@ set_path_manually() {
 get_game_path() {
     path="$1"
     paths=()
+    subdir=""
+
+    case $store in
+        steam) subdir="$steamsubdir" ;;
+        gog) subdir="$gogsubdir" ;;
+        epic) subdir="$epicsubdir" ;;
+    esac
 
     if [[ -z "$path" ]]; then
-        get_steam_path
+        case $store in
+            steam) get_steam_path ;;
+            gog) get_gog_path ;;
+            epic) get_epic_path ;;
+        esac
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
     fi
 
     echo "Path: $path"
-    path="$path/$subdir"
+    if [[ -n "$subdir" ]]; then
+        path="$path/$subdir"
+    fi
 }
 
 create_temp_folder() {
@@ -202,16 +282,17 @@ handle_error() {
         echo "✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗"
         echo ""
         echo "Arazoren bat gertatu da '$gamename' jokoaren euskaratzea instalatzean. Saiatu berriro edo idatzi $email helbidera lagun zaitzadan."
-        
+
         exit 1
     fi
 }
 
 download_l10n() {
     echo ""
-    echo "Itzulpen-fitxategiak deskargatzen..."
+    echo "Itzulpen-fitxategia deskargatzen..."
 
-    wget $repourl/$l10nprefix-$locale.tar.xz || ok=0
+    varname="l10n_file_${locale}"
+    wget "${!varname}" -O l10n.zip || ok=0
 
     handle_error
 
@@ -220,10 +301,9 @@ download_l10n() {
 
 apply_l10n() {
     echo ""
-    echo "Itzulpena aplikatzen. Honek luze jo dezake..."
+    echo "Itzulpena deskonprimatzen..."
 
-    # Aplikatu itzulpena
-    tar -xvf $l10nprefix-$locale.tar.xz -C "$path"
+    python3 -m zipfile -e l10n.zip "$path" || ok=0
 
     handle_error
 }
@@ -235,7 +315,6 @@ final_message() {
     rm -R $tempfolder/
     echo "Eginda."
 
-    # Instalatuta!
     echo ""
     echo "$endascii"
     echo ""
@@ -243,16 +322,22 @@ final_message() {
     echo "   Orain, '$gamename' euskaraz izango duzu."
 }
 
-# HASIERA
-echo "$ascii"
+# EXEKUZIOA
 
+echo ""
+echo "$ascii"
+echo ""
+echo "Itzultzailea: $author"
+echo ""
 echo "$gamename euskaraz - Instalatzen..."
 
 ok=1
 
 choose_overridden_lang "${1:-}"
 
-get_game_path "${2:-}"
+choose_store "${2:-}"
+
+get_game_path "${3:-}"
 
 create_temp_folder
 

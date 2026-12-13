@@ -1,6 +1,6 @@
 #define MyAppName "Death's Door euskaraz"
 #define MyAppFilesystemName "Death's Door euskaraz"
-#define MyAppVersion "1.4"
+#define MyAppVersion "1.5"
 #define MyAppPublisher "ibaios.eus"
 #define MyAppURL "https://ibaios.eus/"
 #define MyAppIcon "deaths-door-eu.ico"
@@ -36,7 +36,7 @@ SetupLogging=yes
 Name: "basque"; MessagesFile: "..\..\..\Basque.isl"
 
 [Files]
-Source: "..\..\..\itzultool\bin\release\net6.0\win-x64\publish\itzultool-0.4-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\..\itzultool\bin\publish\runtime-win\itzultool-runtime-0.5-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "sharedassets16-eu-es.emip"; DestDir: "{app}"; Flags: ignoreversion
 Source: "sharedassets16-eu-fr.emip"; DestDir: "{app}"; Flags: ignoreversion
 Source: "level2-eu-es.emip"; DestDir: "{app}"; Flags: ignoreversion

@@ -25,7 +25,7 @@ And not just any soul,[beat] a <i>Giant Soul!</i> [beat]Think of the commission 
 I hope you haven't forgotten your training. [beat]Stay on your talons, [beat]<i>Giant Souls</i> don't often go peacefully...
 Dropping in your door for you now.","[speed10]Hara hara hara...[/]
 Begira nor azaldu den lanera.[pause] Zizarerik ez zuretzat...
-Izan ere, txori goiztiarrenak soilik-[longpause] berdin dio.
+Izan ere, egon hadi lo eta jango dek-[longpause] berdin dio.
 Dena dela,[beat] gaur zure <i>zorteko</i> eguna da... [beat]Gaurkoan badaukat zuk segatzeko arima bat.
 Eta ez edozein arima, gainera,[beat] <i>arima erraldoi</i> bat! [beat]Pentsa zelako komisioa dakarren...
 Espero dut oraindik gogoan izango duzula ikasitakoa. [beat]Ez deskuidatu une batez ere, [beat]<i>arima erraldoiak</i> ez dira era baketsuan joaten...
@@ -1893,7 +1893,7 @@ You've got your work cut out for you Reaper,[beat] my subjects will see to that.
 [shake]<size=60>THEN ITS CROW PIE FOR SUPPER!</size>[/]
 And trifle for dessert,[pause] our chef makes a fantastic trifle.","Ja,[beat] txoriburuak ez dik berehalakoan amore ematen, e?
 Jakin ezak, hor kanpoan igel ñimiño bat nintzuan putzu erraldoi batean,[beat] baina hemen,[beat] elikatze-katearen goiko puntan nagok!
-Eta nire jaki gustukoena arima errari goxo guzti horiek dituk...
+Eta nire jaki gustukoena arima herrari goxo guzti horiek dituk...
 Ez duk lan erraza izango hire egitekoan, segaria,[beat] nire morroiak arduratuko dituk horretaz.
 [shake]<size=60>ETA GAUR BELE-OPILA ZAGOK AFALTZEKO!</size>[/]
 Eta bizkotxoa postrerako,[pause] gure sukaldariak bizkotxo paregabea egiten dik.","Ha,[beat] der Piepmatz gibt nicht so leicht auf, was?
@@ -5096,7 +5096,7 @@ Mais uma Alma Gigante, e poderemos abrir a Porta da Morte.","Еще одна б�
 我要重申一次——[pause]我已经在这呆了这么久，但取得的成就却无法与你相提并论。
 你让我这老乌鸦在这么、[beat]这么多年来，第一次感受到<i>希望</i>。
 再收集一个巨硕之魂，我们就可以打开死亡之门了。",@
-"old_crow_return_re","Do you wish for guidance on where to head next?","Do you wish for guidance on where to head next?","Hurrengo nora abiatu gomendatzea nahi duzu?","Brauchst du einen Rat, wohin du dich jetzt wenden solltest?","¿Quieres que te aconseje sobre adónde ir ahora?","Precisa de orientação para onde ir em seguida?","Нужен совет, куда отправиться дальше?","次に向かうべき先を教えてほしいのか？","다음에 어디로 가야 할지 인도가 필요한가?","你想要下一個目的地的指引嗎？","想好接下来去哪了吗，要不要给你点建议？",@
+"old_crow_return_re","Do you wish for guidance on where to head next?","Do you wish for guidance on where to head next?","Hurrena nora abiatu gomendatzea nahi duzu?","Brauchst du einen Rat, wohin du dich jetzt wenden solltest?","¿Quieres que te aconseje sobre adónde ir ahora?","Precisa de orientação para onde ir em seguida?","Нужен совет, куда отправиться дальше?","次に向かうべき先を教えてほしいのか？","다음에 어디로 가야 할지 인도가 필요한가?","你想要下一個目的地的指引嗎？","想好接下来去哪了吗，要不要给你点建议？",@
 "pothead_sailor1","Hello again, Beakface!
 How goes your adventure?
 I like to stop by The Stranded Sailor to refresh my stocks of Jefferson's Delicious Soup.
@@ -8313,7 +8313,7 @@ He he he...""","Похоже на старый ежедневник жнеца:
 "sign_gardens3","The Garden of Life","The Garden of Life","Bizitzaren lorategia","Der Garten des Lebens","El Jardín de la Vida","Jardim da Vida","Сад жизни","生命の庭","생명의 정원","生命花園","生命园",@
 "sign_gardens4","The Garden of Love","The Garden of Love","Maitasunaren lorategia","Der Garten der Liebe","El Jardín del Amor","Jardim do Amor","Сад любви","愛の庭","사랑의 정원","愛情花園","爱意园",@
 "sign_gardens_grave","The Family Tomb","The Family Tomb","Familia-hilobia","Das Familiengrab","La tumba familiar","Túmulo da Família","Семейное захоронение","家族の墓","가문묘","家族之墓","家族坟茔",@
-"sign_gardens_enter","<i>Burn your weapons and spread joy.</i>","<i>Burn your weapons and spread joy.</i>","<i>Erre zure armak eta zabaldu alaitasuna.</i>","<i>Verbrenne deine Waffen und verbreite Freude.</i>","<i>Quema tus armas y esparce la alegría.</i>","<i>Queime suas armas e espalhe a alegria.</i>","<i>Зажгите ваше оружие и сейте пламенную радость.</i>","<i>武器を燃やし、喜びを広めよ。</i>","<i>무기를 불태우고 즐거움을 퍼뜨리라.</i>","<i>燒毀你的武器並散播歡樂。</i>","<i>点燃手中物，传播欢与乐。</i>",@
+"sign_gardens_enter","<i>Burn your weapons and spread joy.</i>","<i>Burn your weapons and spread joy.</i>","<i>Eman su zure armei eta zabaldu alaitasunera bidea.</i>","<i>Verbrenne deine Waffen und verbreite Freude.</i>","<i>Quema tus armas y esparce la alegría.</i>","<i>Queime suas armas e espalhe a alegria.</i>","<i>Зажгите ваше оружие и сейте пламенную радость.</i>","<i>武器を燃やし、喜びを広めよ。</i>","<i>무기를 불태우고 즐거움을 퍼뜨리라.</i>","<i>燒毀你的武器並散播歡樂。</i>","<i>点燃手中物，传播欢与乐。</i>",@
 "lord1_grave","Here lies Lord Lockstone.
 The first Lord of Doors to make a deal with Death.
 Their legacy is inestimable, and their reign absolute.
@@ -8927,7 +8927,7 @@ Não parece uma semente normal... Parece bem apodrecida.","Вы нашли ур�
 "trinket_seed_name","Malformed Seed","Malformed Seed","Hazi desitxuratua","Deformiertes Samenkorn","Semilla deforme","Semente Malformada","Уродливое семя","奇形の種","기형 씨앗","畸形的種子","畸形的种子",@
 "trinket_seed_desc","With nowhere to go, and left unreaped, the Souls upon this island linger until they're drawn to nearby life.
 Whatever Soul latched onto this seed has twisted and corrupted it into an aberration. If it grew now, it's doubtful any good would come of it...","With nowhere to go, and left unreaped, the Souls upon this island linger until they're drawn to nearby life.
-Whatever Soul latched onto this seed has twisted and corrupted it into an aberration. If it grew now, it's doubtful any good would come of it...","Inora joan ezinik, eta segatu gabe utziak, uharte honetako arimak bertan gelditzen dira errari, inguruko biziren batek erakartzen dituen arte.
+Whatever Soul latched onto this seed has twisted and corrupted it into an aberration. If it grew now, it's doubtful any good would come of it...","Inora joan ezinik, eta segatu gabe utziak, uharte honetako arimak bertan gelditzen dira herrari, inguruko biziren batek erakartzen dituen arte.
 Hazi honi itsatsi zaion arimak hazia bihurritu eta usteldu du, aberrazio bihurtu arte. Orain loratuko balitz, kostata aterako litzateke ezer onik bertatik...","Wenn die Seelen auf dieser Insel nirgends hin können und nicht geerntet werden, verweilen sie so lange, bis sie sich von etwas Lebendigem angezogen fühlen.
 Die Seele, die sich in diesem Samenkorn eingenistet hat, hat es auf abnorme Weise verkrümmt und beschädigt. Sicher würde jetzt nichts Gutes mehr daraus erwachsen.","Sin ningún lugar al que ir, las almas sin segar de esta isla permanecen por aquí hasta que se sienten atraídas por la vida cercana.
 El alma que se pegó a esta semilla la retorció y corrompió hasta transformarla en una aberración. Si creciera ahora, es improbable que saliera nada bueno de ella...","Sem terem para onde ir e sem serem ceifadas, as almas nesta ilha perduram até serem atraídas para uma vida próxima.
@@ -9417,7 +9417,7 @@ Você pode equipá-la no menu de armas.","Вы нашли кинжалы бун�
 "sword_heavy_name","Reaper's Greatsword","Reaper's Greatsword","Segariaren ezpatatzarra","Schnitter-Großschwert","Mandoble de segador","Montante do Ceifador","Двуручный меч жнеца","リーパーの大剣","사신의 대검","收魂者之巨劍","收割者大剑",@
 "sword_heavy_desc","An oversized Reaper sword, which weighs twice as much as a standard issue blade, and thus deals more damage at the expense of agility.
 The previous owner of this must have been very large...","An oversized Reaper sword, which weighs twice as much as a standard issue blade, and thus deals more damage at the expense of agility.
-The previous owner of this must have been very large...","Segarientzako ezpata erraldoia, arauzko ezpata estandarra halako bi pisatzen duena, eta beraz, kalte gehiago eragiten duena, bizkortasuna galdu arren.
+The previous owner of this must have been very large...","Segarientzako ezpata erraldoia, arauzko ezpata estandarra halako bi pisatzen duena, eta beraz, kalte handiagoa eragiten duena, bizkortasuna galdu arren.
 Honen aurreko jabeak oso handia behar zuen izan...","Ein Schnitterschwert in Übergröße, das doppelt so viel wiegt wie eine Standardklinge und daher mehr Schaden austeilt, auf Kosten der Gewandtheit.
 Der Vorbesitzer muss sehr groß gewesen sein.","Una espada de segador descomunal, que pesa el doble que una espada reglamentaria, y por tanto inflige más daño a costa de la agilidad.
 Su anterior propietario debía de ser muy grande...","Espada gigante de ceifador, pesando o dobro da espada padrão, sendo, portanto, capaz de causar mais dano, apesar de oferecer pouca agilidade.
@@ -9634,7 +9634,7 @@ BUTTON:WEAPON4 을(를) 눌러 갈고리탄 주문으로 교체.","獲得投射�
 "silent_win_fire","A Silent Servant has been vanquished and their soul power added to yours.
 Your <i>Fireball</i> spell now [shake]burns[/] enemies for extra damage over time!","A Silent Servant has been vanquished and their soul power added to yours.
 Your <i>Fireball</i> spell now [shake]burns[/] enemies for extra damage over time!","Isileko zerbitzari bat menderatua izan da, eta bere arimaren boterea zuri eman zaizu.
-Orain, <i>su-bola</i> aztikeriak etsaiak [shake]erreko[/] ditu, denbora tarte batean kalte gehiago eginez!","Ein Stummer Diener wurde besiegt und seine Seelenkraft der deinen hinzugefügt.
+Orain, <i>su-bola</i> aztikeriak etsaiak [shake]erreko[/] ditu, denbora tarte batean kalte handiagoa eginez!","Ein Stummer Diener wurde besiegt und seine Seelenkraft der deinen hinzugefügt.
 Dein <i>Feuerball-Zauber</i> [shake]verbrennt[/] jetzt deine Gegner, was über einen Zeitraum hinweg zusätzlichen Schaden verursacht.","Un servidor silencioso ha sido derrotado y su poder de alma se ha añadido al tuyo.
 ¡Ahora tu hechizo <i>Bola de fuego</i> [shake]quema[/] a los enemigos e inflige daño en el tiempo adicional!","Um Servo Silencioso foi derrotado, e você absorveu o poder da alma dele.
 Seu feitiço de <i>Bola de Fogo</i> agora [shake]queima[/] os inimigos com dano prolongado extra!","Вы победили Безмолвного слугу, и его энергия души добавлена к вашей.
@@ -9670,7 +9670,7 @@ Agora seu feitiço de <i>Arpéu</i> permite um [shake]corte poderoso[/] se você
 "silent_win_arrows","A Silent Servant has been vanquished and their soul power added to yours.
 Holding your <i>Arrow</i> spell for longer will now charge your shot and cause more damage!","A Silent Servant has been vanquished and their soul power added to yours.
 Holding your <i>Arrow</i> spell for longer will now charge your shot and cause more damage!","Isileko zerbitzari bat menderatua izan da, eta bere arimaren boterea zuri eman zaizu.
-Orain, <i>gezi</i> aztikeria luzaroago mantentzen baduzu, tiroa kargatu eta kalte gehiago egingo du!","Ein Stummer Diener wurde besiegt und seine Seelenkraft der deinen hinzugefügt.
+Orain, <i>gezi</i> aztikeria luzaroago mantentzen baduzu, tiroa kargatu eta kalte handiagoa egingo du!","Ein Stummer Diener wurde besiegt und seine Seelenkraft der deinen hinzugefügt.
 Wenn du deinen <i>Pfeilzauber</i> länger hältst, wird dein Schuss jetzt aufgeladen und verursacht mehr Schaden.","Un servidor silencioso ha sido derrotado y su poder de alma se ha añadido al tuyo.
 ¡Al mantener durante más tiempo tu hechizo <i>Flecha</i>, ahora tu disparo se recargará e infligirá más daño!","Um Servo Silencioso foi derrotado, e você absorveu o poder da alma dele.
 Segure seu feitiço de <i>Flecha</i> por mais tempo para carregar o disparo e causar mais dano!","Вы победили Безмолвного слугу, и его энергия души добавлена к вашей.
@@ -10002,7 +10002,7 @@ Her soul radiates with a primal raw energy, it grew large naturally even without
 She was probably a descendant of a natural born Titan.","Revered by some as a God, and feared by others as a wild untamable beast.
 Her soul radiates with a primal raw energy, it grew large naturally even without absorbing stray soul energy from around the island.
 She was probably a descendant of a natural born Titan.","Batzuek jainko gisa ohoratua, beste batzuek piztia hezigaitzen modura beldurrez hartua.
-Bere arimak jatorrizko energia gordina irradiatzen du, naturalki hazi zen tamaina erraldoia lortu arte, uharteko arima errarien energiarik xurgatu gabe.
+Bere arimak jatorrizko energia gordina irradiatzen du, naturalki hazi zen tamaina erraldoia lortu arte, uharteko arima herrarien energiarik xurgatu gabe.
 Ziurrenik benetako titan baten ondorenagoa zen.","Von manchen wurde sie als Göttin verehrt, von anderen als wilde, unzähmbare Bestie gefürchtet.
 Ihre Seele strahlt eine ursprüngliche Kraft aus und wurde auf natürliche Weise so groß, ohne verstreute Seelenenergie auf der Insel zu absorbieren.
 Vermutlich stammte sie von einem geborenen Titan ab.","Venerada por algunos como una diosa y temida por otros cual bestia indomable.
@@ -10237,7 +10237,7 @@ Buáááááá...","В моей жизни *ик*[beat] больше не буд
 "ui_op_mode_remix_desc","Play the game with remixed enemies and items.","Play the game with remixed enemies and items.","Jolastu etsai eta objektuen birnahasketarekin.","Mit neu verteilten Gegnern und Gegenständen spielen.","Juega al juego con enemigos y objetos remezclados.","Jogue com inimigos e itens remixados.","Вас ждут измененные враги и предметы.","敵とアイテムがリミックスされたモード。","변형된 적들과 물품으로 게임을 플레이 합니다.","以重新混合的敵人與物品來玩遊戲。","游戏过程中，敌人和道具会重新组合。",@
 "ui_op_mode_chaos_desc","Play the game with randomised enemies and items.","Play the game with randomised enemies and items.","Jolastu ausaz kokatutako etsai eta objektuekin.","Mit zufällig verteilten Gegnern und Gegenständen spielen.","Juega al juego con enemigos y objetos aleatorios.","Jogue com inimigos e itens aleatórios.","Вас ждут случайные враги и предметы.","敵とアイテムがランダムで出現するモード。","무작위화된 적들과 물품으로 게임을 플레이 합니다.","以隨機的敵人與物品來玩遊戲。","游戏过程中，敌人和道具会随机出现。",@
 "ui_menu_assist","ASSIST OPTIONS","ASSIST OPTIONS","LAGUNTZA-AUKERAK","UNTERSTÜTZUNGS-OPTIONEN","OPCIONES DE AYUDA","OPÇÕES DE ASSISTÊNCIA","ПОМОЩЬ","アシスト設定","조력 설정","輔助選項","辅助模式选项",@
-"ui_op_vsync","VSYNC","VSYNC","SINKRONIZATZE BERTIKALA","VERTIKALE SYNCHRONISATION","SINCRONIZACIÓN VERTICAL","V-SYNC","V-SYNC","垂直同期","수직동기화","垂直同步","垂直同步",@
+"ui_op_vsync","VSYNC","VSYNC","SINKRONIZAZIO BERTIKALA","VERTIKALE SYNCHRONISATION","SINCRONIZACIÓN VERTICAL","V-SYNC","V-SYNC","垂直同期","수직동기화","垂直同步","垂直同步",@
 "ui_bind_menu_ok","Confirm","Confirm","Berretsi","Bestätigen","Confirmar","Confirm","Подтвердить","決定","확인","確認","确认",@
 "ui_bind_menu_back","Back","Back","Itzuli","Zurück","Atrás","Retornar","Назад","戻る","뒤로","返回","返回",@
 "ui_op_rumble","RUMBLE","RUMBLE","DARDARA","VIBRATIONSFUNKTION","VIBRACIÓN","VIBRAÇÃO","ВИБРАЦИЯ","振動","진동","振动","震動",@
