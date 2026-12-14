@@ -17,31 +17,31 @@ l10n_file_es="https://ibaios.eus/itzulpenak/hyperlightdrifter/hyper-light-drifte
 l10n_file_fr="https://ibaios.eus/itzulpenak/hyperlightdrifter/hyper-light-drifter-eu-fr.zip"
 
 ascii=$(cat <<'END'
-  ██░ ██▓██   ██▓ ██▓███  ▓█████  ██▀███         ██▓     ██▓  ▄████  ██░ ██ ▄▄▄█████▓
- ▓██░ ██▒▒██  ██▒▓██░  ██▒▓█   ▀ ▓██ ▒ ██▒      ▓██▒    ▓██▒ ██▒ ▀█▒▓██░ ██▒▓  ██▒ ▓▒
- ▒██▀▀██░ ▒██ ██░▓██░ ██▓▒▒███   ▓██ ░▄█ ▒      ▒██░    ▒██▒▒██░▄▄▄░▒██▀▀██░▒ ▓██░ ▒░
- ░▓█ ░██  ░ ▐██▓░▒██▄█▓▒ ▒▒▓█  ▄ ▒██▀▀█▄        ▒██░    ░██░░▓█  ██▓░▓█ ░██ ░ ▓██▓ ░ 
- ░▓█▒░██▓ ░ ██▒▓░▒██▒ ░  ░░▒████▒░██▓ ▒██▒      ░██████▒░██░░▒▓███▀▒░▓█▒░██▓  ▒██▒ ░ 
-  ▒ ░░▒░▒  ██▒▒▒ ▒▓▒░ ░  ░░░ ▒░ ░░ ▒▓ ░▒▓░      ░ ▒░▓  ░░▓   ░▒   ▒  ▒ ░░▒░▒  ▒ ░░   
-  ▒ ░▒░ ░▓██ ░▒░ ░▒ ░      ░ ░  ░  ░▒ ░ ▒░      ░ ░ ▒  ░ ▒ ░  ░   ░  ▒ ░▒░ ░    ░    
-  ░  ░░ ░▒ ▒ ░░  ░░          ░     ░░   ░         ░ ░    ▒ ░░ ░   ░  ░  ░░ ░  ░      
-  ░  ░  ░░ ░                 ░  ░   ░               ░  ░ ░        ░  ░  ░  ░         
- ;       ░ ░                           ,                                
- ED.                                   Et                               
- E#Wi                                  E#t                            ,;   
- E###G.         j.            t        E##t                         f#i    j.         
- E#fD#W;        EW,           Ej       E#W#t      GEEEEEEEL       .E#t     EW,        
- E#t t##L       E##j          E#,      E#tfL.     ,;;L#K;;.      i#W,      E##j       
- E#t  .E#K,     E###D.        E#t      E#t           t#E        L#D.       E###D.     
- E#t    j##f    E#jG#W;       E#t   ,ffW#Dffj.       t#E      :K#Wfff;     E#jG#W;    
- E#t    :E#K:   E#t t##f      E#t    ;LW#ELLLf.      t#E      i##WLLLLt    E#t t##f   
- E#t   t##L     E#t  :K#E:    E#t      E#t           t#E       .E#L        E#t  :K#E: 
- E#t .D#W;      E#KDDDD###i   E#t      E#t           t#E         f#E:      E#KDDDD###i
- E#tiW#G.       E#f,t#Wi,,,   E#t      E#t           t#E          ,WW;     E#f,t#Wi,,,
- E#K##i         E#t  ;#W:     E#t      E#t           t#E           .D#;    E#t  ;#W:  
+  ██░ ██▓██   ██▓ ██▓███  ▓█████  ██▀███         ██▓     ██▓  ▄████  ██░ ██ ▄▄▄█████▓ 
+ ▓██░ ██▒▒██  ██▒▓██░  ██▒▓█   ▀ ▓██ ▒ ██▒      ▓██▒    ▓██▒ ██▒ ▀█▒▓██░ ██▒▓  ██▒ ▓▒ 
+ ▒██▀▀██░ ▒██ ██░▓██░ ██▓▒▒███   ▓██ ░▄█ ▒      ▒██░    ▒██▒▒██░▄▄▄░▒██▀▀██░▒ ▓██░ ▒░ 
+ ░▓█ ░██  ░ ▐██▓░▒██▄█▓▒ ▒▒▓█  ▄ ▒██▀▀█▄        ▒██░    ░██░░▓█  ██▓░▓█ ░██ ░ ▓██▓ ░  
+ ░▓█▒░██▓ ░ ██▒▓░▒██▒ ░  ░░▒████▒░██▓ ▒██▒      ░██████▒░██░░▒▓███▀▒░▓█▒░██▓  ▒██▒ ░  
+  ▒ ░░▒░▒  ██▒▒▒ ▒▓▒░ ░  ░░░ ▒░ ░░ ▒▓ ░▒▓░      ░ ▒░▓  ░░▓   ░▒   ▒  ▒ ░░▒░▒  ▒ ░░    
+  ▒ ░▒░ ░▓██ ░▒░ ░▒ ░      ░ ░  ░  ░▒ ░ ▒░      ░ ░ ▒  ░ ▒ ░  ░   ░  ▒ ░▒░ ░    ░     
+  ░  ░░ ░▒ ▒ ░░  ░░          ░     ░░   ░         ░ ░    ▒ ░░ ░   ░  ░  ░░ ░  ░       
+  ░  ░  ░░ ░                 ░  ░   ░               ░  ░ ░        ░  ░  ░  ░          
+ ;       ░ ░                           ,                                              
+ ED.                                   Et                                             
+ E#Wi                                  E#t                            ,;              
+ E###G.         j.            t        E##t                         f#i    j.         
+ E#fD#W;        EW,           Ej       E#W#t      GEEEEEEEL       .E#t     EW,        
+ E#t t##L       E##j          E#,      E#tfL.     ,;;L#K;;.      i#W,      E##j       
+ E#t  .E#K,     E###D.        E#t      E#t           t#E        L#D.       E###D.     
+ E#t    j##f    E#jG#W;       E#t   ,ffW#Dffj.       t#E      :K#Wfff;     E#jG#W;    
+ E#t    :E#K:   E#t t##f      E#t    ;LW#ELLLf.      t#E      i##WLLLLt    E#t t##f   
+ E#t   t##L     E#t  :K#E:    E#t      E#t           t#E       .E#L        E#t  :K#E: 
+ E#t .D#W;      E#KDDDD###i   E#t      E#t           t#E         f#E:      E#KDDDD###i
+ E#tiW#G.       E#f,t#Wi,,,   E#t      E#t           t#E          ,WW;     E#f,t#Wi,,,
+ E#K##i         E#t  ;#W:     E#t      E#t           t#E           .D#;    E#t  ;#W:  
  E##D.          DWi   ,KK:    E#t      E#t            fE             tt    DWi   ,KK: 
- E#t                          ,;.      ;#t             :                
- L:                                     :;                              
+ E#t                          ,;.      ;#t             :                              
+ L:                                     :;                                            
 
 END
 )
