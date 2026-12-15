@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 
-steamfolder=Kopanito\ All-Stars\ Soccer
-subdir=
-repourl=https://ibaios.eus/itzulpenak/kopanito
-l10nprefix=kopanito-eu
+gamename="Kopanito All-Stars Soccer"
+author="ibaios"
+email="ibaios@disroot.org"
+
+steamfolder="Kopanito All-Stars Soccer"
+steamsubdir=""
+
 tempfolder=kopanito-eu-instalazioa
-gamename="KOPANITO All-Stars Soccer"
-email=ibaios@disroot.org
+
+l10n_file="https://ibaios.eus/itzulpenak/kopanito/kopanito-eu.zip"
 
 ascii=$(cat <<'END'
 
@@ -68,16 +71,14 @@ endascii=$(cat <<'END'
                        .................................                        
                           ...........................                           
                                ...................                              
-                                      . .......                                 
+                                      . .......                                  
 END
 )
 
 # FUNTZIOAK
 
-# Hemen Steam / GOG / Beste bat galdetzekoa faltako litzateke
-
 get_steam_path() {
-    echo "STEAM dendako jokoaren instalazioa bilatzen..."	
+    echo "STEAM dendako jokoaren instalazioa bilatzen..."
     steamconfigpath=~/.steam/steam/config/libraryfolders.vdf
     if [[ ! -f "$steamconfigpath" ]]; then
         steamconfigpath=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/config/libraryfolders.vdf
@@ -90,8 +91,8 @@ get_steam_path() {
     if [[ ! -z "$steamconfigpath" ]]; then
         while read -r line; do
             if [[ $line == \"path\"* ]]; then
-                base=$(echo $line | cut -d '"' -f 4)
-                optpath="$base"/steamapps/common/$steamfolder
+                base=$(echo "$line" | cut -d '"' -f 4)
+                optpath="$base/steamapps/common/$steamfolder"
                 if [[ -d "$optpath" ]]; then
                     paths+=("$optpath")
                     #echo "Konfigurazioan $optpath aurkitu da..."
@@ -119,12 +120,20 @@ get_steam_path() {
 }
 
 set_path_manually() {
-    read -p "Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen.
-    (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+    message="Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen."
+    case $store in
+        steam) example="/home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder" ;;
+        *)
+            message="Idatzi jokoaren karpeta non dagoen."
+            example=/home/erabiltzailea/...
+            ;;
+    esac
+    read -p "$message
+    (adb. $example)
     Kokalekua: " path
     while [[ ! -d "$path" ]]; do
         read -p "Sartutako kokalekua ez da existitzen. Saiatu berriz.
-        (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+        (adb. $example)
         Kokalekua: " path
     done
 }
@@ -132,16 +141,25 @@ set_path_manually() {
 get_game_path() {
     path="$1"
     paths=()
+    subdir=""
+
+    case $store in
+        steam) subdir="$steamsubdir" ;;
+    esac
 
     if [[ -z "$path" ]]; then
-        get_steam_path
+        case $store in
+            steam) get_steam_path ;;
+        esac
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
     fi
 
     echo "Path: $path"
-    path="$path/$subdir"
+    if [[ -n "$subdir" ]]; then
+        path="$path/$subdir"
+    fi
 }
 
 create_temp_folder() {
@@ -162,16 +180,17 @@ handle_error() {
         echo "✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗"
         echo ""
         echo "Arazoren bat gertatu da '$gamename' jokoaren euskaratzea instalatzean. Saiatu berriro edo idatzi $email helbidera lagun zaitzadan."
-        
+
         exit 1
     fi
 }
 
 download_l10n() {
     echo ""
-    echo "Itzulpen-fitxategiak deskargatzen..."
+    echo "Itzulpen-fitxategia deskargatzen..."
 
-    wget $repourl/$l10nprefix.tar.xz || ok=0
+    varname="l10n_file"
+    wget "${!varname}" -O l10n.zip || ok=0
 
     handle_error
 
@@ -180,10 +199,9 @@ download_l10n() {
 
 apply_l10n() {
     echo ""
-    echo "Itzulpena aplikatzen. Honek luze jo dezake..."
+    echo "Itzulpena deskonprimatzen..."
 
-    # Aplikatu itzulpena
-    tar -xvf $l10nprefix.tar.xz -C "$path"
+    python3 -m zipfile -e l10n.zip "$path" || ok=0
 
     handle_error
 }
@@ -195,7 +213,6 @@ final_message() {
     rm -R $tempfolder/
     echo "Eginda."
 
-    # Instalatuta!
     echo ""
     echo "$endascii"
     echo ""
@@ -203,12 +220,18 @@ final_message() {
     echo "   Orain, '$gamename' euskaraz izango duzu."
 }
 
-# HASIERA
-echo "$ascii"
+# EXEKUZIOA
 
+echo ""
+echo "$ascii"
+echo ""
+echo "Itzultzailea: $author"
+echo ""
 echo "$gamename euskaraz - Instalatzen..."
 
 ok=1
+
+store=steam
 
 get_game_path "${1:-}"
 

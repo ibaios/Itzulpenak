@@ -5,8 +5,9 @@ author="ibaios"
 email="ibaios@disroot.org"
 
 steamfolder="Owlboy"
+steamsubdir="Data"
 gogfolder="Owlboy"
-subdir="Data"
+gogsubdir="game/Data"
 
 tempfolder=owlboy-eu-instalazioa
 
@@ -20,7 +21,7 @@ ascii=$(cat <<'END'
 $$$,     $$$  Y$c$$$c$P   $$'      $$""""Y$$$$$,     $$$  c$$"    
 "888,_ _,88P   "88"888   o88oo,.___88o,,od8P"888,_ _,88P,8P"`     
   "YMMMMMP"     "M "M"   """"YUMMM""YUMMMP"   "YMMMMMP"mM"        
-                                                               
+                                                                  
 END
 )
 
@@ -58,11 +59,34 @@ endascii=$(cat <<'END'
                            :d. ;d0KXXX0o, ,d,                                  
                              :oc'......,ll,                                    
                                 ';::::;.                                       
-                                                    
+                                                                               
 END
 )
 
 # FUNTZIOAK
+
+choose_store() {
+    if [[ "$1" == "steam" || "$1" == "gog" || "$1" == "beste" ]]; then
+        store="$1"
+    else
+        while true; do
+            read -p "Zein dendatan erosi duzu jokoa?
+            1: Steam
+            2: GOG
+            3: Beste bat
+            (idatzi 1-3 eta sakatu SARTU tekla)
+            " d
+            case $d in
+                1 ) store=steam; break;;
+                2 ) store=gog; break;;
+                3 ) store=beste; break;;
+                * ) echo "
+                OKERREKO AUKERA. Idatzi 1-3 eta sakatu SARTU tekla.
+                ";;
+            esac
+        done
+    fi
+}
 
 get_steam_path() {
     echo "STEAM dendako jokoaren instalazioa bilatzen..."
@@ -78,8 +102,8 @@ get_steam_path() {
     if [[ ! -z "$steamconfigpath" ]]; then
         while read -r line; do
             if [[ $line == \"path\"* ]]; then
-                base=$(echo $line | cut -d '"' -f 4)
-                optpath="$base"/steamapps/common/$steamfolder
+                base=$(echo "$line" | cut -d '"' -f 4)
+                optpath="$base/steamapps/common/$steamfolder"
                 if [[ -d "$optpath" ]]; then
                     paths+=("$optpath")
                     #echo "Konfigurazioan $optpath aurkitu da..."
@@ -106,13 +130,35 @@ get_steam_path() {
     fi
 }
 
+get_gog_path() {
+    echo "GOG dendako jokoaren instalazioa bilatzen..."
+    if [[ -z "$gogfolder" ]]; then
+        return
+    fi
+    for optpath in "$HOME/Games/Heroic/$gogfolder" "$HOME/GOG Games/$gogfolder"; do
+        if [[ -d "$optpath" ]]; then
+            path="$optpath"
+            return
+        fi
+    done
+}
+
 set_path_manually() {
-    read -p "Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen.
-    (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+    message="Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen."
+    case $store in
+        steam) example="/home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder" ;;
+        gog) example="/home/erabiltzailea/Games/Heroic/$gogfolder" ;;
+        *)
+            message="Idatzi jokoaren datuen karpeta non dagoen."
+            example=/home/erabiltzailea/.../"Data"
+            ;;
+    esac
+    read -p "$message
+    (adb. $example)
     Kokalekua: " path
     while [[ ! -d "$path" ]]; do
         read -p "Sartutako kokalekua ez da existitzen. Saiatu berriz.
-        (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+        (adb. $example)
         Kokalekua: " path
     done
 }
@@ -120,16 +166,27 @@ set_path_manually() {
 get_game_path() {
     path="$1"
     paths=()
+    subdir=""
+
+    case $store in
+        steam) subdir="$steamsubdir" ;;
+        gog) subdir="$gogsubdir" ;;
+    esac
 
     if [[ -z "$path" ]]; then
-        get_steam_path
+        case $store in
+            steam) get_steam_path ;;
+            gog) get_gog_path ;;
+        esac
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
     fi
 
     echo "Path: $path"
-    path="$path/$subdir"
+    if [[ -n "$subdir" ]]; then
+        path="$path/$subdir"
+    fi
 }
 
 create_temp_folder() {
@@ -200,6 +257,8 @@ echo ""
 echo "$gamename euskaraz - Instalatzen..."
 
 ok=1
+
+choose_store "${1:-}"
 
 get_game_path "${2:-}"
 
