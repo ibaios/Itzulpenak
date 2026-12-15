@@ -1,6 +1,6 @@
 #define MyAppName "Pummel Party euskaraz"
 #define MyAppFilesystemName "Pummel Party euskaraz"
-#define MyAppVersion "1.8"
+#define MyAppVersion "1.9"
 #define MyAppPublisher "ibaios.eus"
 #define MyAppURL "https://ibaios.eus/"
 #define MyAppIcon "pummel-party-eu.ico"
@@ -36,7 +36,7 @@ SetupLogging=yes
 Name: "basque"; MessagesFile: "..\..\..\Basque.isl"
 
 [Files]
-Source: "..\..\..\itzultool\bin\release\net6.0\win-x64\publish\itzultool-0.4-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\..\itzultool\bin\publish\runtime-win\itzultool-runtime-0.5-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "pummel-party-eu-es.emip"; DestDir: "{app}"; Flags: ignoreversion
 Source: "pummel-party-eu-fr.emip"; DestDir: "{app}"; Flags: ignoreversion
 
