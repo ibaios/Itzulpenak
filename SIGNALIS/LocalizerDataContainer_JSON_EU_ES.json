@@ -25659,7 +25659,7 @@
             },
             {
               "StringID": "OptionsHint DHard",
-              "Localized": "Survival Horror generoaren zale esperientziadunentzat. Etsaiek kalte gehiago egingo dizute eta hiltzeko zailagoak dira."
+              "Localized": "Survival Horror generoaren zale esperientziadunentzat. Etsaiek kalte handiagoa egingo dizute eta hiltzeko zailagoak dira."
             },
             {
               "StringID": "Options Fullscreen",
@@ -25855,7 +25855,7 @@
             },
             {
               "StringID": "OptionsHint VsyncControllerInter",
-              "Localized": "Sinkronizatze bertikala gaituz tearing efektua gutxitu daiteke, errendimenduaren kaltetan."
+              "Localized": "Sinkronizazio bertikala gaituz tearing efektua gutxitu daiteke, errendimenduaren kaltetan."
             },
             {
               "StringID": "OptionsHint BrightnessControllerInter",
@@ -29071,7 +29071,7 @@
             },
             {
               "StringID": "ROT_Email_5",
-              "Localized": "Ulertzen dut zure patruilaldirako liburu-dendara sarbidea behar duzula, baina ez daukagu aurreko aterako beste giltzarik libre. Dena dela, atzeko atea erabil dezakezu dendara sartzeko. Zenbakizko teklatu batekin babestua dago. \nKodea nire alaben urtebetetze-eguna da (oharra: Vinetan jaio ziren - begiratu haien PKZ zenbakien azken 6 digituak).\nAdeitsuki,\nAnja Itou"
+              "Localized": "Ulertzen dut zure patruilaldirako liburu-dendara sarbidea behar duzula, baina ez daukagu aurreko aterako beste giltzarik libre. Dena dela, atzeko atea erabil dezakezu dendara sartzeko. Zenbakizko teklatu batekin babestua dago. Kodea nire alaben urtebetetze-eguna da (Vinetan jaio ziren - begiratu haien PKZ zenbakien azken 6 digituak).\nAdeitsuki,\nAnja Itou"
             },
             {
               "StringID": "ROT_Email_6_RE",
@@ -30291,7 +30291,7 @@
             },
             {
               "StringID": "Revolver Inspect",
-              "Localized": "Eu-K508 S 'Einhorn'\nMin asko eragiten du, etsaiak eta ezkutuak erraz eraisten ditu."
+              "Localized": "Eu-K508 S 'Einhorn'\nMin handia eragiten du, etsaiak eta ezkutuak erraz eraisten ditu."
             },
             {
               "StringID": "RevolverAmmo",
@@ -30387,7 +30387,7 @@
             },
             {
               "StringID": "SMG Inspect",
-              "Localized": "Type-84 'Drache'\nKalibre txikiagokoa izan arren, segidaka tirokatzeak kalte gehiago egitea ahalbidetzen dio, bereziki helburuari bizkor apuntatu beharra dagoenean."
+              "Localized": "Type-84 'Drache'\nKalibre txikiagokoa izan arren, segidaka tirokatzeak kalte handiagoa egitea ahalbidetzen dio, bereziki helburuari bizkor apuntatu beharra dagoenean."
             },
             {
               "StringID": "SmgAmmo",
@@ -31871,7 +31871,7 @@
             },
             {
               "StringID": "MEM_Cannibal",
-              "Localized": "<title>Penroseko larrialdiko prozedurak - H eranskina</title>\nAurrez burututako helmen luzeko ikuskatze misioen datuetan oinarrituta, ez da gomendatzen Replika teknikaria piezakatzea bizirauteko elikagai bila, ezta muturreko egoeratan ere. \nReplikaren bioosagaiek osasun arazo ugari eragin ditzakete irentsiz gero. Haragi arruntaren itxura eta zaporea izan dezake, baina bioingeniaritzako ehunak onura baino kalte gehiago egin dezake larrialdi egoera batean janez gero. Likido oxidatzaileak odol itxura dauka, baina Gestaltek ezin dute digeritu. \n<page>Kontuan hartu behar da Replika aitzindariek estatistikoki bizirauteko %860 aukera gehiago dituztela Gestalt ofizial aitzindariek baino. Misio arrakastatsu baten izenean, hobe da Replika funtzional mantentzea zure sufrikarioa luzatzea baino."
+              "Localized": "<title>Penroseko larrialdiko prozedurak - H eranskina</title>\nAurrez burututako helmen luzeko ikuskatze misioen datuetan oinarrituta, ez da gomendatzen Replika teknikaria piezakatzea bizirauteko elikagai bila, ezta muturreko egoeratan ere. \nReplikaren bioosagaiek osasun arazo ugari eragin ditzakete irentsiz gero. Haragi arruntaren itxura eta zaporea izan dezake, baina bioingeniaritzako ehunak onura baino kalte handiagoa egin dezake larrialdi egoera batean janez gero. Likido oxidatzaileak odol itxura dauka, baina Gestaltek ezin dute digeritu. \n<page>Kontuan hartu behar da Replika aitzindariek estatistikoki bizirauteko %860 aukera gehiago dituztela Gestalt ofizial aitzindariek baino. Misio arrakastatsu baten izenean, hobe da Replika funtzional mantentzea zure sufrikarioa luzatzea baino."
             },
             {
               "StringID": "MEM_Briefing_P2",
@@ -31911,7 +31911,7 @@
             },
             {
               "StringID": "END_LateDaysA",
-              "Localized": "5<font=illegible>30</font>9. zikloa \nNazkatu naiz guzti honetaz. \nLotara noan aldiro galdera bera buruan: esnatuko al naiz berriro? \nIkaratzen nau pentsatzeak berari gabon esango diodan azken aldia izan daitekela. \nOndo esan al dut? Ondo egongo al da bera? \nEta gu biotako bakarra baino ez bada esnatzen bihar? \n<page>54<font=illegible>34</font>. zikloa \nEz dut hil nahi,  \nEta era berean, ez dut gehiago bizi nahi ere. \nHain nekagarria da dena. \nEtzan eta desagertu nahi dut. \n<page><font=illegible>5555</font>. zikloa \nlo egin nahi dut besterik ez \nmesedez utzi lo egiten \n<page> \nmesedez, geldiarazi behingoz \n \nmesedez"
+              "Localized": "5<font=illegible>30</font>9. zikloa \nNazkatu naiz guzti honetaz. \nLotara noan aldiro galdera bera buruan: esnatuko al naiz berriro? \nIkaratzen nau pentsatzeak berari gabon esango diodan azken aldia izan daitekeela. \nOndo esan al dut? Ondo egongo al da bera? \nEta gu biotako bakarra baino ez bada esnatzen bihar? \n<page>54<font=illegible>34</font>. zikloa \nEz dut hil nahi,  \nEta era berean, ez dut gehiago bizi nahi ere. \nHain nekagarria da dena. \nEtzan eta desagertu nahi dut. \n<page><font=illegible>5555</font>. zikloa \nlo egin nahi dut besterik ez \nmesedez utzi lo egiten \n<page> \nmesedez, geldiarazi behingoz \n \nmesedez"
             },
             {
               "StringID": "MEM_CorruptedNoteTooth",
@@ -32039,7 +32039,7 @@
             },
             {
               "StringID": "MEM_Replika_Known_Elster",
-              "Localized": "<title>Repliken arazo ezagunak, Penrose programa</title>\n<align=center>- <style=red>INFORMAZIO KONFIDENTZIALA</style> - Gestalt ofizialek soilik ikusteko -</align>\nReplika modelo hauekin izandako esperientziari esker hobeto ulertzen ditugu haien jokaerako irregulartasunak, zeinak unitate hauentzako erabilitako jatorrizko eredu neuronaletan duten sorburua. Informazio hau hain kontuzkoa denez, dokumentu hau, irakurri ondoren, suntsitu egin behar da. \n<page>LSTR \nElster unitateek duten moldakortasunari eta isolamenduan denbora luzez egoteko fidagarritasunari esker aukeratu zituzten Penrose programarako. \nEstoikoak eta isilak direlarik, Elster unitateen eredu neuronalak nahiko egonkorrak dira. Hobe da haiekin ahalik gutxien interaktuatzea, eta bakean uztea. \nElsterren eredu neuronala vinetar jatorriko soldadu bat zenez, oinarrizko beharrak baino ez ditu. Ez hitz egin Elster unitatearekin gerrari buruz. \n<page>Penrose ontziak kalibrazio-kapsula espezializatu bat daukate, pertsonalitatea egonkortzeko egokia. \nGestalt oroitzapenak berpiztea ekiditeko, ez erakutsi edo eman argazkirik Elster unitateari, bereziki gerra garaiko soldaduak azaltzen badira. Ez erakutsi filmik, edo jarri musikarik. Ez saiatu Elster unitatearen lagun egiten."
+              "Localized": "<title>Repliken arazo ezagunak, Penrose programa</title>\n<align=center>- <style=red>INFORMAZIO KONFIDENTZIALA</style> - Gestalt ofizialek soilik ikusteko -</align>\nReplika modelo hauekin izandako esperientziari esker hobeto ulertzen ditugu haien jokaerako irregulartasunak, zeinak unitate hauentzako erabilitako jatorrizko eredu neuronaletan duten sorburua. Informazio hau hain kontuzkoa denez, dokumentu hau, irakurri ondoren, suntsitu egin behar da. \n<page>LSTR \nElster unitateak duten moldakortasunari eta isolamenduan denbora luzez egoteko fidagarritasunari esker aukeratu zituzten Penrose programarako. \nEstoikoak eta isilak direlarik, Elster unitateen eredu neuronalak nahiko egonkorrak dira. Hobe da haiekin ahalik gutxien interaktuatzea, eta bakean uztea. \nElsterren eredu neuronala vinetar jatorriko soldadu bat zenez, oinarrizko beharrak baino ez ditu. Ez hitz egin Elster unitatearekin gerrari buruz. \n<page>Penrose ontziek kalibrazio-kapsula espezializatu bat daukate, pertsonalitatea egonkortzeko egokia. \nGestalt oroitzapenak berpiztea ekiditeko, ez erakutsi edo eman argazkirik Elster unitateari, bereziki gerra garaiko soldaduak azaltzen badira. Ez erakutsi filmik, edo jarri musikarik. Ez saiatu Elster unitatearen lagun egiten."
             },
             {
               "StringID": "ROT_Bioresonance_God",

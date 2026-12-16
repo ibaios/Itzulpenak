@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 
-itzultool_version=0.4
-itzultool_filename=itzultool-"$itzultool_version"-linux-x64
-steamfolder=SIGNALIS
-subdir=SIGNALIS_Data
-repourl=https://ibaios.eus/itzulpenak/signalis
-emipprefix=signalis-eu
-tempfolder=signalis-eu-instalazioa
 gamename="SIGNALIS"
-email=ibaios@disroot.org
+author="ibaios"
+email="ibaios@disroot.org"
+
+steamfolder="SIGNALIS"
+steamsubdir="SIGNALIS_Data"
+
+itzultool_version=0.5
+tempfolder=signalis-eu-instalazioa
+
+file_count=1
+emip_file_0_es="https://ibaios.eus/itzulpenak/signalis/signalis-eu-es.emip"
+emip_file_0_fr="https://ibaios.eus/itzulpenak/signalis/signalis-eu-fr.emip"
 
 ascii=$(cat <<'END'
 
@@ -52,8 +56,6 @@ END
 
 # FUNTZIOAK
 
-# Hemen Steam / GOG / Beste bat galdetzekoa faltako litzateke
-
 choose_overridden_lang() {
     if [[ "$1" == "es" || "$1" == "fr" ]]; then
         locale="$1"
@@ -62,14 +64,14 @@ choose_overridden_lang() {
             read -p "Zein hizkuntza gainidatzi nahi duzu?
             1: Gaztelania
             2: Frantsesa
-            (idatzi 1 edo 2 eta sakatu SARTU tekla)
+            (idatzi 1 (Gaztelania) edo 2 (Frantsesa) eta sakatu SARTU tekla)
             " esfr
             case $esfr in
                 1 ) locale='es'; break;;
                 2 ) locale='fr'; break;;
                 * ) echo "
                 OKERREKO AUKERA. Idatzi 1 (Gaztelania) edo 2 (Frantsesa) eta sakatu SARTU tekla.
-                ";;		
+                ";;
             esac
         done
     fi
@@ -91,36 +93,14 @@ choose_whether_compress() {
                 2 ) compress=false; break;;
                 * ) echo "
                 OKERREKO AUKERA. Idatzi 1 (BAI) edo 2 (EZ) eta sakatu SARTU tekla.
-                ";;		
-            esac
-        done
-    fi
-}
-
-choose_whether_save_backup() {
-    if [[ "$1" == "true" || "$1" == "false" ]]; then
-        keeporiginal="$1"
-    else
-        # Aukeratu jatorrizko bundlearen backupa gorde edo ez
-        while true; do
-            read -p "Jatorrizko bundlea gorde? Diskoan lekua hartuko du, eta Steam edo GOG moduko denda gehienetan erraza da jokoa berrinstalatzea arazoren bat badago.
-            1: Bai
-            2: Ez
-            (idatzi 1 edo 2 eta sakatu SARTU tekla)
-            " k
-            case $k in
-                1 ) keeporiginal=true; break;;
-                2 ) keeporiginal=false; break;;
-                * ) echo "
-                OKERREKO AUKERA. Idatzi 1 (BAI) edo 2 (EZ) eta sakatu SARTU tekla.
-                ";;		
+                ";;
             esac
         done
     fi
 }
 
 get_steam_path() {
-    echo "STEAM dendako jokoaren instalazioa bilatzen..."	
+    echo "STEAM dendako jokoaren instalazioa bilatzen..."
     steamconfigpath=~/.steam/steam/config/libraryfolders.vdf
     if [[ ! -f "$steamconfigpath" ]]; then
         steamconfigpath=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/config/libraryfolders.vdf
@@ -133,8 +113,8 @@ get_steam_path() {
     if [[ ! -z "$steamconfigpath" ]]; then
         while read -r line; do
             if [[ $line == \"path\"* ]]; then
-                base=$(echo $line | cut -d '"' -f 4)
-                optpath="$base"/steamapps/common/$steamfolder
+                base=$(echo "$line" | cut -d '"' -f 4)
+                optpath="$base/steamapps/common/$steamfolder"
                 if [[ -d "$optpath" ]]; then
                     paths+=("$optpath")
                     #echo "Konfigurazioan $optpath aurkitu da..."
@@ -162,12 +142,20 @@ get_steam_path() {
 }
 
 set_path_manually() {
-    read -p "Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen.
-    (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+    message="Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen."
+    case $store in
+        steam) example="/home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder" ;;
+        *)
+            message="Idatzi jokoaren datuen karpeta non dagoen."
+            example=/home/erabiltzailea/.../"SIGNALIS_Data"
+            ;;
+    esac
+    read -p "$message
+    (adb. $example)
     Kokalekua: " path
     while [[ ! -d "$path" ]]; do
         read -p "Sartutako kokalekua ez da existitzen. Saiatu berriz.
-        (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+        (adb. $example)
         Kokalekua: " path
     done
 }
@@ -175,16 +163,25 @@ set_path_manually() {
 get_game_path() {
     path="$1"
     paths=()
+    subdir=""
+
+    case $store in
+        steam) subdir="$steamsubdir" ;;
+    esac
 
     if [[ -z "$path" ]]; then
-        get_steam_path
+        case $store in
+            steam) get_steam_path ;;
+        esac
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
     fi
 
     echo "Path: $path"
-    path="$path/$subdir"
+    if [[ -n "$subdir" ]]; then
+        path="$path/$subdir"
+    fi
 }
 
 create_temp_folder() {
@@ -205,7 +202,7 @@ handle_error() {
         echo "✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗"
         echo ""
         echo "Arazoren bat gertatu da '$gamename' jokoaren euskaratzea instalatzean. Saiatu berriro edo idatzi $email helbidera lagun zaitzadan."
-        
+
         exit 1
     fi
 }
@@ -213,6 +210,20 @@ handle_error() {
 download_itzultool() {
     echo ""
     echo "ItzulTool deskargatzen..."
+
+    # Sistemaren arkitekturarako ItzulTool bertsioa
+    case "$(uname -m)" in
+        x86_64|amd64) itzultool_arch=linux-x64 ;;
+        aarch64|arm64) itzultool_arch=linux-arm64 ;;
+        *)
+            echo "Sistemaren arkitektura ($(uname -m)) ez da onartzen."
+            ok=0
+            ;;
+    esac
+
+    handle_error
+
+    itzultool_filename=itzultool-runtime-"$itzultool_version"-"$itzultool_arch"
 
     # Deskargatu ItzulTool
     wget https://github.com/ibaios/itzultool/releases/download/v"$itzultool_version"/"$itzultool_filename" || ok=0
@@ -228,50 +239,65 @@ download_itzultool() {
 
 download_emip() {
     echo ""
-    echo "EMIP itzulpen-fitxategia deskargatzen..."
+    echo "EMIP itzulpen-fitxategiak deskargatzen..."
 
-    # Deskargatu EMIP fitxategia
-    wget "${repourl}/${emipprefix}-${locale}.emip" || ok=0
+    for (( i=0; i<file_count; i++ )); do
+        varname="emip_file_${i}_${locale}"
+        wget "${!varname}" -O emip_"$i".emip || ok=0
 
-    handle_error
+        handle_error
+    done
 
     echo "Deskargatuta."
+}
+
+decompress_assets() {
+    echo ""
+    echo "Baliabideak deskonprimatzen..."
+
+    ./"$itzultool_filename" decompress "$path"/data.unity3d || ok=0
+
+    handle_error
+}
+
+extract_assets() {
+    echo ""
+    echo "Baliabideak ateratzen..."
+
+    ./"$itzultool_filename" extractassets "$path"/data.unity3d resources.assets || ok=0
+
+    handle_error
 }
 
 apply_emip() {
     echo ""
     echo "Itzulpena aplikatzen. Honek luze jo dezake..."
 
-    # Aplikatu itzulpena
-    ./"$itzultool_filename" decompress "$path"/data.unity3d || ok=0
-    ./"$itzultool_filename" extractassets "$path"/data.unity3d.decomp resources.assets || ok=0
-    ./"$itzultool_filename" applyemip $emipprefix-$locale.emip "$path" || ok=0
+    for (( i=0; i<file_count; i++ )); do
+        ./"$itzultool_filename" applyemip emip_"$i".emip "$path" || ok=0
+
+        handle_error
+    done
+}
+
+replace_assets() {
+    echo ""
+    echo "Baliabideak bundlean ordezkatzen..."
+
+    ./"$itzultool_filename" replaceassets "$path"/data.unity3d "$path"/resources.assets || ok=0
 
     handle_error
+}
 
-    # Garbitu
-    rm "$path"/resources.assets.bak0000 || ok=0
+compress_assets() {
+    if [[ "$compress" == true ]]; then
+        echo ""
+        echo "Baliabideak konprimatzen. Honek luze jo dezake (5min inguru)..."
 
-    ./"$itzultool_filename" replaceassets  "$path"/data.unity3d.decomp "$path"/resources.assets || ok=0
+        ./"$itzultool_filename" compress "$path"/data.unity3d || ok=0
 
-    # Garbitu eta bundlearen backupa sortu (hala hautatu badu)
-    rm "$path"/resources.assets || ok=0
-
-    if [[ "$keeporiginal" = true ]]; then
-        mv "$path"/data.unity3d "$path"/data.unity3d.bak || ok=0
-    else
-        rm "$path"/data.unity3d || ok=0
+        handle_error
     fi
-
-    # Konprimatu (hala hautatu badu)
-    if [[ "$compress" = true ]]; then
-        ./"$itzultool_filename" compress "$path"/data.unity3d.decomp "$path"/data.unity3d || ok=0
-        rm "$path"/data.unity3d.decomp || ok=0
-    else
-        mv "$path"/data.unity3d.decomp "$path"/data.unity3d || ok=0
-    fi
-
-    handle_error
 }
 
 final_message() {
@@ -281,7 +307,6 @@ final_message() {
     rm -R $tempfolder/
     echo "Eginda."
 
-    # Instalatuta!
     echo ""
     echo "$endascii"
     echo ""
@@ -289,9 +314,13 @@ final_message() {
     echo "   Orain, '$gamename' euskaraz izango duzu."
 }
 
-# HASIERA
-echo "$ascii"
+# EXEKUZIOA
 
+echo ""
+echo "$ascii"
+echo ""
+echo "Itzultzailea: $author"
+echo ""
 echo "$gamename euskaraz - Instalatzen..."
 
 ok=1
@@ -300,9 +329,9 @@ choose_overridden_lang "${1:-}"
 
 choose_whether_compress "${2:-}"
 
-choose_whether_save_backup "${3:-}"
+store=steam
 
-get_game_path "${4:-}"
+get_game_path "${3:-}"
 
 create_temp_folder
 
@@ -310,7 +339,15 @@ download_itzultool
 
 download_emip
 
+decompress_assets
+
+extract_assets
+
 apply_emip
+
+replace_assets
+
+compress_assets
 
 final_message
 

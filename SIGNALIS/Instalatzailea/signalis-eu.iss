@@ -1,6 +1,6 @@
 #define MyAppName "SIGNALIS euskaraz"
 #define MyAppFilesystemName "SIGNALIS euskaraz"
-#define MyAppVersion "2.4"
+#define MyAppVersion "2.5"
 #define MyAppPublisher "ibaios.eus"
 #define MyAppURL "https://ibaios.eus/"
 #define MyAppIcon "signalis-eu.ico"
@@ -37,22 +37,18 @@ Name: "basque"; MessagesFile: "..\..\..\Basque.isl"
 
 
 [Files]
-Source: "..\..\..\itzultool\bin\release\net6.0\win-x64\publish\itzultool-0.4-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\..\itzultool\bin\publish\runtime-win\itzultool-runtime-0.5-win-x64.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "signalis-eu-es.emip"; DestDir: "{app}"; Flags: ignoreversion
 Source: "signalis-eu-fr.emip"; DestDir: "{app}"; Flags: ignoreversion
 
 [Run]
 Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "decompress ""{code:GetSelectedGameDataDir}\data.unity3d"""
-Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "extractassets ""{code:GetSelectedGameDataDir}\data.unity3d.decomp"" resources.assets"
+Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "extractassets ""{code:GetSelectedGameDataDir}\data.unity3d"" resources.assets"
 Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "applyemip ""{app}\{code:GetSelectedEmip}"" ""{code:GetSelectedGameDataDir}"""
 Filename: "{cmd}"; Parameters: "/C del /f  ""{code:GetSelectedGameDataDir}\resources.assets.bak0000"""
-Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "replaceassets ""{code:GetSelectedGameDataDir}\data.unity3d.decomp"" ""{code:GetSelectedGameDataDir}\resources.assets"""
+Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "replaceassets ""{code:GetSelectedGameDataDir}\data.unity3d"" ""{code:GetSelectedGameDataDir}\resources.assets"""
 Filename: "{cmd}"; Parameters: "/C del  ""{code:GetSelectedGameDataDir}\resources.assets"""
-Filename: "{cmd}"; Parameters: "/C move  ""{code:GetSelectedGameDataDir}\data.unity3d"" ""{code:GetSelectedGameDataDir}\data.unity3d.bak"""; Check: KeepOriginalBundleChecked
-Filename: "{cmd}"; Parameters: "/C del  ""{code:GetSelectedGameDataDir}\data.unity3d"""; Check: Not KeepOriginalBundleChecked
-Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "compress ""{code:GetSelectedGameDataDir}\data.unity3d.decomp"" ""{code:GetSelectedGameDataDir}\data.unity3d"""; Check: CompressBundleChecked
-Filename: "{cmd}"; Parameters: "/C del  ""{code:GetSelectedGameDataDir}\data.unity3d.decomp"""; Check: CompressBundleChecked
-Filename: "{cmd}"; Parameters: "/C move  ""{code:GetSelectedGameDataDir}\data.unity3d.decomp"" ""{code:GetSelectedGameDataDir}\data.unity3d"""; Check: Not CompressBundleChecked
+Filename: "{app}\itzultool-0.4-win-x64.exe"; Parameters: "compress ""{code:GetSelectedGameDataDir}\data.unity3d"""; Check: CompressBundleChecked
 
 [Code]
 var
@@ -60,7 +56,6 @@ var
   AdditionalOptionsPage: TInputQueryWizardPage;
   LanguageComboBox: TNewComboBox;
   CompressBundleCheckBox: TNewCheckBox;
-  KeepOriginalBundleCheckBox: TNewCheckBox;
 
 
 function ParseSteamConfig(FileName: string): TArrayOfString;
@@ -237,14 +232,6 @@ begin
   CompressBundleCheckBox.Top := LanguageComboBox.Top + LanguageComboBox.Height + ScaleY(8);
   CompressBundleCheckBox.Width := AdditionalOptionsPage.SurfaceWidth;
   CompressBundleCheckBox.Caption := 'Amaieran bundlea &konprimatu (diskoan leku gutxiago hartuko du, baina konprimatzeko prozesua motela da, 5min inguru).';
-
-  KeepOriginalBundleCheckBox := TNewCheckBox.Create(AdditionalOptionsPage);
-  KeepOriginalBundleCheckBox.Parent := AdditionalOptionsPage.Surface;
-  KeepOriginalBundleCheckBox.Anchors := [akLeft, akRight, akBottom];
-  KeepOriginalBundleCheckBox.Height := ScaleY(36);
-  KeepOriginalBundleCheckBox.Top := CompressBundleCheckBox.Top + CompressBundleCheckBox.Height + ScaleY(8);
-  KeepOriginalBundleCheckBox.Width := AdditionalOptionsPage.SurfaceWidth;
-  KeepOriginalBundleCheckBox.Caption := 'Jatorrizko bundlea &gorde (diskoan lekua hartuko du, eta denda gehienetan erraza da jokoa berrinstalatzea arazorik badago).';
   
 end;
 
@@ -294,16 +281,6 @@ begin
 
   Result:= Result + NewLine + NewLine;
 
-  // Choose to keep original bundle or not
-  Result := Result + 'Jatorrizko bundlea gorde:'
-    + NewLine + Space;
-  if KeepOriginalBundleCheckBox.Checked then
-    Result:= Result + 'Bai'
-  else
-    Result:= Result + 'Ez';
-
-  Result:= Result + NewLine + NewLine;
-
 end;
 
 function GetSelectedGameDataDir(Param: string): string;
@@ -322,9 +299,4 @@ end;
 function CompressBundleChecked: Boolean;
 begin
   Result := CompressBundleCheckBox.Checked;
-end;
-
-function KeepOriginalBundleChecked: Boolean;
-begin
-  Result := KeepOriginalBundleCheckBox.Checked;
 end;
