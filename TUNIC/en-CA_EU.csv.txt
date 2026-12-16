@@ -90,7 +90,7 @@ manual_leaf_5r_lore2,Some say it is the power to defy death.,Esaten dute heriotz
 manual_leaf_6v_hold,hold,mantendu,as in hold down a button,1
 manual_leaf_8r_0SP__0,No Safety,Babesik ez,,1
 manual_leaf_8r_0SP__1,Low Stability,Egonkortasun gutxi,,1
-manual_leaf_8r_0SP__2,Hurt More,Min gehiago,,1
+manual_leaf_8r_0SP__2,Hurt More,Min handiagoa,,1
 manual_leaf_8r_Table__0,evade,saihestu,,1
 manual_leaf_8r_Table__1,dmg. Taken,mina (hartua),as in damage,1
 manual_leaf_8r_Table__2,block,blokeatu,,1
@@ -238,7 +238,7 @@ manual_5v_mpbar,magic-points,magia-puntuak,"hyphenated to seem a bit weird, old-
 manual_5v_equipment,readied equipment,ekipaturiko tresnak,,1
 manual_5v_potions,magic potion,edabe magikoa,,1
 manual_5v_0sp_0,important!,garrantzitsua!,,1
-manual_5v_0sp_1,everything hurts way more when I'm tired,min gehiago hartzen dut nekaturik nagoenean,,1
+manual_5v_0sp_1,everything hurts way more when I'm tired,min handiagoa hartzen dut nekaturik nagoenean,,1
 manual_5v_prize,prize / treasure,saria / altxorra,,1
 manual_5v_target,focus preview,fokuratze aurrebista,,1
 manual_general_page,p.,or.,abreviation for page,1
@@ -335,7 +335,7 @@ manual_11r_faries,Fairies,Maitagarriak,,1
 manual_12r_3sec,3 sec.,3 seg.,sec. as in seconds,1
 manual_13r_title,Survival Tips,Bizirauteko Aholkuak,,1
 manual_13r_1,Keep an eye on your bars!,Zaindu gertutik zure barrak!,,1
-manual_13r_2,Extra damage,Min gehiago,,1
+manual_13r_2,Extra damage,Min handiagoa,,1
 manual_13r_3,magic dagger,daga magikoa,,1
 manual_13r_4,magic wand,makila magikoa,,1
 manual_13r_5,experiment!,probatu!,,1
@@ -626,7 +626,7 @@ opt_musicVolume,Music,Musika,,1
 opt_soundVolume,Sound Effects,Soinu efektuak,,1
 opt_ambienceVolume,Ambience,Girotzea,,1
 opt_masterVolume,Master Volume,Bolumen nagusia,,1
-opt_ssaoQuality,SSAO Quality,Ingurumen-oklusioaren kalitatea,,1
+opt_ssaoQuality,SSAO Quality,Ingurune-oklusioaren kalitatea,,1
 opt_depthOfField,Depth of Field,Eremu-sakontasuna,,1
 opt_fxaa,FXAA,FXAA,,1
 opt_shadowQuality,Shadow Quality,Itzalen kalitatea,,1

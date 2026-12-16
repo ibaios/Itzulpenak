@@ -5,10 +5,15 @@ author="ibaios"
 email="ibaios@disroot.org"
 
 steamfolder="TUNIC"
-subdir="Tunic_Data"
+steamsubdir="Tunic_Data"
+gogfolder="TUNIC"
+gogsubdir="game/Tunic_Data"
+itchiofolder="TUNIC"
+itchiosubdir="Tunic_Data"
+epicfolder="TUNIC"
+epicsubdir="Tunic_Data"
 
-itzultool_version=0.4
-itzultool_filename=itzultool-"$itzultool_version"-linux-x64
+itzultool_version=0.5
 tempfolder=tunic-eu-instalazioa
 
 file_count=1
@@ -60,7 +65,6 @@ endascii=$(cat <<'END'
                         MKl.    ..',;:::::;,'..    .oXM                         
                             Xx:.               .:xXM                            
                                MN0koc:;;;:cokK M                                
-                                                                  
 END
 )
 
@@ -109,6 +113,33 @@ choose_whether_compress() {
     fi
 }
 
+choose_store() {
+    if [[ "$1" == "steam" || "$1" == "gog" || "$1" == "itchio" || "$1" == "epic" || "$1" == "beste" ]]; then
+        store="$1"
+    else
+        while true; do
+            read -p "Zein dendatan erosi duzu jokoa?
+            1: Steam
+            2: GOG
+            3: itch.io
+            4: Epic Games
+            5: Beste bat
+            (idatzi 1-5 eta sakatu SARTU tekla)
+            " d
+            case $d in
+                1 ) store=steam; break;;
+                2 ) store=gog; break;;
+                3 ) store=itchio; break;;
+                4 ) store=epic; break;;
+                5 ) store=beste; break;;
+                * ) echo "
+                OKERREKO AUKERA. Idatzi 1-5 eta sakatu SARTU tekla.
+                ";;
+            esac
+        done
+    fi
+}
+
 get_steam_path() {
     echo "STEAM dendako jokoaren instalazioa bilatzen..."
     steamconfigpath=~/.steam/steam/config/libraryfolders.vdf
@@ -123,8 +154,8 @@ get_steam_path() {
     if [[ ! -z "$steamconfigpath" ]]; then
         while read -r line; do
             if [[ $line == \"path\"* ]]; then
-                base=$(echo $line | cut -d '"' -f 4)
-                optpath="$base"/steamapps/common/$steamfolder
+                base=$(echo "$line" | cut -d '"' -f 4)
+                optpath="$base/steamapps/common/$steamfolder"
                 if [[ -d "$optpath" ]]; then
                     paths+=("$optpath")
                     #echo "Konfigurazioan $optpath aurkitu da..."
@@ -151,13 +182,63 @@ get_steam_path() {
     fi
 }
 
+get_gog_path() {
+    echo "GOG dendako jokoaren instalazioa bilatzen..."
+    if [[ -z "$gogfolder" ]]; then
+        return
+    fi
+    for optpath in "$HOME/Games/Heroic/$gogfolder" "$HOME/GOG Games/$gogfolder"; do
+        if [[ -d "$optpath" ]]; then
+            path="$optpath"
+            return
+        fi
+    done
+}
+
+get_itchio_path() {
+    echo "ITCH.IO dendako jokoaren instalazioa bilatzen..."
+    if [[ -z "$itchiofolder" ]]; then
+        return
+    fi
+    for optpath in "$HOME/.config/itch/apps/$itchiofolder" "$HOME/.var/app/io.itch.itch/config/itch/apps/$itchiofolder"; do
+        if [[ -d "$optpath" ]]; then
+            path="$optpath"
+            return
+        fi
+    done
+}
+
+get_epic_path() {
+    echo "EPIC GAMES dendako jokoaren instalazioa bilatzen..."
+    if [[ -z "$epicfolder" ]]; then
+        return
+    fi
+    for optpath in "$HOME/Games/Heroic/$epicfolder"; do
+        if [[ -d "$optpath" ]]; then
+            path="$optpath"
+            return
+        fi
+    done
+}
+
 set_path_manually() {
-    read -p "Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen.
-    (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+    message="Ez da jokoaren karpeta aurkitu. Idatzi eskuz non dagoen."
+    case $store in
+        steam) example="/home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder" ;;
+        gog) example="/home/erabiltzailea/Games/Heroic/$gogfolder" ;;
+        itchio) example="/home/erabiltzailea/.config/itch/apps/$itchiofolder" ;;
+        epic) example="/home/erabiltzailea/Games/Heroic/$epicfolder" ;;
+        *)
+            message="Idatzi jokoaren datuen karpeta non dagoen."
+            example=/home/erabiltzailea/.../"Tunic_Data"
+            ;;
+    esac
+    read -p "$message
+    (adb. $example)
     Kokalekua: " path
     while [[ ! -d "$path" ]]; do
         read -p "Sartutako kokalekua ez da existitzen. Saiatu berriz.
-        (adb. /home/erabiltzailea/.steam/steam/steamapps/common/$steamfolder)
+        (adb. $example)
         Kokalekua: " path
     done
 }
@@ -165,16 +246,31 @@ set_path_manually() {
 get_game_path() {
     path="$1"
     paths=()
+    subdir=""
+
+    case $store in
+        steam) subdir="$steamsubdir" ;;
+        gog) subdir="$gogsubdir" ;;
+        itchio) subdir="$itchiosubdir" ;;
+        epic) subdir="$epicsubdir" ;;
+    esac
 
     if [[ -z "$path" ]]; then
-        get_steam_path
+        case $store in
+            steam) get_steam_path ;;
+            gog) get_gog_path ;;
+            itchio) get_itchio_path ;;
+            epic) get_epic_path ;;
+        esac
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
     fi
 
     echo "Path: $path"
-    path="$path/$subdir"
+    if [[ -n "$subdir" ]]; then
+        path="$path/$subdir"
+    fi
 }
 
 create_temp_folder() {
@@ -203,6 +299,20 @@ handle_error() {
 download_itzultool() {
     echo ""
     echo "ItzulTool deskargatzen..."
+
+    # Sistemaren arkitekturarako ItzulTool bertsioa
+    case "$(uname -m)" in
+        x86_64|amd64) itzultool_arch=linux-x64 ;;
+        aarch64|arm64) itzultool_arch=linux-arm64 ;;
+        *)
+            echo "Sistemaren arkitektura ($(uname -m)) ez da onartzen."
+            ok=0
+            ;;
+    esac
+
+    handle_error
+
+    itzultool_filename=itzultool-runtime-"$itzultool_version"-"$itzultool_arch"
 
     # Deskargatu ItzulTool
     wget https://github.com/ibaios/itzultool/releases/download/v"$itzultool_version"/"$itzultool_filename" || ok=0
@@ -243,7 +353,7 @@ extract_assets() {
     echo ""
     echo "Baliabideak ateratzen..."
 
-    ./"$itzultool_filename" extractassets "$path"/data.unity3d.decomp resources.assets || ok=0
+    ./"$itzultool_filename" extractassets "$path"/data.unity3d resources.assets || ok=0
 
     handle_error
 }
@@ -263,7 +373,7 @@ replace_assets() {
     echo ""
     echo "Baliabideak bundlean ordezkatzen..."
 
-    ./"$itzultool_filename" replaceassets "$path"/data.unity3d.decomp "$path"/resources.assets || ok=0
+    ./"$itzultool_filename" replaceassets "$path"/data.unity3d "$path"/resources.assets || ok=0
 
     handle_error
 }
@@ -273,16 +383,10 @@ compress_assets() {
         echo ""
         echo "Baliabideak konprimatzen. Honek luze jo dezake (5min inguru)..."
 
-        ./"$itzultool_filename" compress "$path"/data.unity3d.decomp "$path"/data.unity3d || ok=0
+        ./"$itzultool_filename" compress "$path"/data.unity3d || ok=0
 
         handle_error
-
-        rm "$path"/data.unity3d.decomp || ok=0
-    else
-        mv "$path"/data.unity3d.decomp "$path"/data.unity3d || ok=0
     fi
-    
-    handle_error
 }
 
 final_message() {
@@ -314,7 +418,9 @@ choose_overridden_lang "${1:-}"
 
 choose_whether_compress "${2:-}"
 
-get_game_path "${3:-}"
+choose_store "${3:-}"
+
+get_game_path "${4:-}"
 
 create_temp_folder
 
