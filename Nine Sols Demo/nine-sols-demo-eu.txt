@@ -36633,7 +36633,7 @@
         [7]
          1 string data = ""
         [8]
-         1 string data = "Itsatsi 'foo' kutuna eta MANTENDU sakatuta bildutako 'chi'a xurgatu eta detonatzeko, min asko eraginez"
+         1 string data = "Itsatsi 'foo' kutuna eta MANTENDU sakatuta bildutako 'chi'a xurgatu eta detonatzeko, min handia eraginez"
         [9]
          1 string data = ""
         [10]
