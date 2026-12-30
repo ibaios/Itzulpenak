@@ -7,7 +7,7 @@ email="ibaios@disroot.org"
 steamfolder="ObraDinn"
 steamsubdir="ObraDinn_Data"
 gogfolder="ObraDinn"
-gogsubdir="game/ObraDinn_Data"
+gogsubdir="ObraDinn_Data"
 
 tempfolder=obra-dinn-eu-instalazioa
 
@@ -228,6 +228,11 @@ get_game_path() {
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
+    fi
+
+    # GOGeko Linuxerako jokoek "game" karpetan dituzte fitxategiak
+    if [[ "$store" == "gog" && -f "$path/start.sh" && -d "$path/game" ]]; then
+        path="$path/game"
     fi
 
     echo "Path: $path"

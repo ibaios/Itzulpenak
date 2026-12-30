@@ -7,7 +7,7 @@ email="ibaios@disroot.org"
 steamfolder="TUNIC"
 steamsubdir="Tunic_Data"
 gogfolder="TUNIC"
-gogsubdir="game/Tunic_Data"
+gogsubdir="Tunic_Data"
 itchiofolder="TUNIC"
 itchiosubdir="Tunic_Data"
 epicfolder="TUNIC"
@@ -265,6 +265,11 @@ get_game_path() {
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
+    fi
+
+    # GOGeko Linuxerako jokoek "game" karpetan dituzte fitxategiak
+    if [[ "$store" == "gog" && -f "$path/start.sh" && -d "$path/game" ]]; then
+        path="$path/game"
     fi
 
     echo "Path: $path"

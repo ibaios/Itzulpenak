@@ -7,7 +7,7 @@ email="ibaios@disroot.org"
 steamfolder="Hollow Knight"
 steamsubdir="hollow_knight_Data"
 gogfolder="Hollow Knight"
-gogsubdir="game/hollow_knight_Data"
+gogsubdir="hollow_knight_Data"
 
 itzultool_version=0.5
 tempfolder=hollow-knight-eu-instalazioa
@@ -17,7 +17,6 @@ emip_file_0_es="https://ibaios.eus/itzulpenak/hollowknight/hollow-knight-eu-es.e
 emip_file_0_fr="https://ibaios.eus/itzulpenak/hollowknight/hollow-knight-eu-fr.emip"
 
 ascii=$(cat <<'END'
-
 '||'  '||'  ..|''||   '||'      '||'       ..|''||   '|| '||'  '|' 
  ||    ||  .|'    ||   ||        ||       .|'    ||   '|. '|.  .'  
  ||''''||  ||      ||  ||        ||       ||      ||   ||  ||  |   
@@ -30,12 +29,10 @@ ascii=$(cat <<'END'
        ||'|.     | '|. |   ||  ||    ....  ||''''||     ||         
        ||  ||    |   |||   ||  '|.    ||   ||    ||     ||         
       .||.  ||. .|.   '|  .||.  ''|...'|  .||.  .||.   .||.        
-  
 END
 )
 
 endascii=$(cat <<'END'
-                                                                                
                                                  :xl.                           
                   .oKk                            ,MMK:                         
                  lWMM'                           'dWWWWK.                       
@@ -63,7 +60,6 @@ endascii=$(cat <<'END'
               .'..........................  ....                                
                  ......................                                         
                         ......                                                  
-       
 END
 )
 
@@ -206,6 +202,11 @@ get_game_path() {
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
+    fi
+
+    # GOGeko Linuxerako jokoek "game" karpetan dituzte fitxategiak
+    if [[ "$store" == "gog" && -f "$path/start.sh" && -d "$path/game" ]]; then
+        path="$path/game"
     fi
 
     echo "Path: $path"

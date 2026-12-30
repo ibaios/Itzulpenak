@@ -7,7 +7,7 @@ email="ibaios@disroot.org"
 steamfolder="INSIDE"
 steamsubdir="INSIDE_Data"
 gogfolder="INSIDE"
-gogsubdir="game/INSIDE_Data"
+gogsubdir="INSIDE_Data"
 epicfolder="INSIDE"
 epicsubdir="INSIDE_Data"
 
@@ -236,6 +236,11 @@ get_game_path() {
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
+    fi
+
+    # GOGeko Linuxerako jokoek "game" karpetan dituzte fitxategiak
+    if [[ "$store" == "gog" && -f "$path/start.sh" && -d "$path/game" ]]; then
+        path="$path/game"
     fi
 
     echo "Path: $path"

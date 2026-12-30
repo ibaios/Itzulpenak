@@ -7,7 +7,7 @@ email="ibaios@disroot.org"
 steamfolder="Death's Door"
 steamsubdir="DeathsDoor_Data"
 gogfolder="Death's Door"
-gogsubdir="game/game/DeathsDoor_Data"
+gogsubdir="DeathsDoor_Data"
 epicfolder="Death's Door"
 epicsubdir="DeathsDoor_Data"
 
@@ -271,6 +271,11 @@ get_game_path() {
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
+    fi
+
+    # GOGeko Linuxerako jokoek "game" karpetan dituzte fitxategiak
+    if [[ "$store" == "gog" && -f "$path/start.sh" && -d "$path/game" ]]; then
+        path="$path/game"
     fi
 
     echo "Path: $path"

@@ -7,7 +7,7 @@ email="ibaios@disroot.org"
 steamfolder="HyperLightDrifter"
 steamsubdir=""
 gogfolder="HyperLightDrifter"
-gogsubdir="game/"
+gogsubdir=""
 epicfolder="HyperLightDrifter"
 epicsubdir=""
 
@@ -256,6 +256,11 @@ get_game_path() {
         if [[ -z "$path" ]]; then
             set_path_manually
         fi
+    fi
+
+    # GOGeko Linuxerako jokoek "game" karpetan dituzte fitxategiak
+    if [[ "$store" == "gog" && -f "$path/start.sh" && -d "$path/game" ]]; then
+        path="$path/game"
     fi
 
     echo "Path: $path"
